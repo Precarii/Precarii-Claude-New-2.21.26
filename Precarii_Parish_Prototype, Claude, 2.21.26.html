@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Precarii — Parish Prayer & Support</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F0F4F8;--card:#FFF;--b50:#EEF4FB;--b6:#2C6AA0;--b7:#1E4F7A;--b9:#0F2840;--t:#1A2B3D;--t2:#5A6B7D;--t3:#8A96A5;--bd:#E2E8F0;--bl:#EEF2F7;--g:#C8A24E;--gl:#F5EDD4;--ur:#D4594E;--grn:#4EAA6E;--fd:'Cormorant Garamond',Georgia,serif;--fb:'DM Sans',-apple-system,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:100%;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#E8EEF4,#C8D6E6);font-family:var(--fb);padding:20px}
+.phone{width:393px;height:852px;background:var(--bg);border-radius:44px;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 24px 80px rgba(15,40,64,.18)}
+.sb{height:54px;padding:14px 28px 0;display:flex;justify-content:space-between;align-items:center;z-index:50;font-size:14px;font-weight:600;color:var(--t)}
+.sc{height:calc(852px - 54px - 68px);overflow-y:auto;overflow-x:hidden;scrollbar-width:none}.sc::-webkit-scrollbar{display:none}
+.nv{height:68px;background:rgba(255,255,255,.94);backdrop-filter:blur(20px);border-top:1px solid var(--bl);display:flex;align-items:stretch;justify-content:space-around;position:absolute;bottom:0;left:0;right:0;z-index:100;padding-bottom:6px}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:none;cursor:pointer;color:var(--t3);transition:.2s;font-family:var(--fb)}.nb.a{color:var(--b6)}.nb .ni{font-size:20px;line-height:1}.nb .nl{font-size:8px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.hid{display:none!important}
+.btn{width:100%;height:52px;border-radius:16px;background:var(--b6);color:#fff;border:none;cursor:pointer;font-size:15px;font-weight:500;font-family:var(--fb);transition:.25s}.btn:hover{background:var(--b7);transform:translateY(-1px)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.bto{background:transparent;color:var(--b6);border:1.5px solid #5B9BD5;margin-top:10px}.bto:hover{background:var(--b50)}
+.bsm{height:40px;font-size:13px;border-radius:12px}
+/* Welcome */
+.wl{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;background:linear-gradient(175deg,#F0F5FA,#D0DFEE,#C4D5E8)}
+.wl .gw{position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(93,155,213,.15),transparent 70%)}
+.wl .ct{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:0 36px;width:100%}
+.wl .lo{font-family:var(--fd);font-size:52px;font-weight:300;color:var(--b7);animation:fu .7s ease .08s both}
+.wl .tg{font-size:13px;color:var(--b6);font-weight:600;letter-spacing:2px;text-transform:uppercase;margin:2px 0 24px;animation:fu .7s ease .14s both}
+.wl .vs{font-family:var(--fd);font-size:17px;font-style:italic;color:var(--t);line-height:1.6;max-width:280px;animation:fu .7s ease .2s both}
+.wl .rf{font-size:12px;color:var(--t3);margin:6px 0 28px;font-weight:500;animation:fu .7s ease .25s both}
+.wl .ds{font-size:13px;color:var(--t2);line-height:1.6;max-width:300px;margin-bottom:28px;font-weight:300;animation:fu .7s ease .32s both}
+.wl .ft{font-size:10px;color:var(--t3);margin-top:24px;letter-spacing:1px;text-transform:uppercase;font-weight:500;animation:fu .7s ease .55s both}
+/* Parish Picker */
+.pp{height:100%;display:flex;flex-direction:column;padding:20px 20px 0;background:linear-gradient(175deg,#F5F8FB,#EDF2F8);position:relative}
+.pp .bk{position:absolute;top:8px;left:20px;background:none;border:none;color:var(--b6);font-size:14px;font-weight:500;font-family:var(--fb);cursor:pointer;z-index:2}
+.pp h2{font-family:var(--fd);font-size:26px;color:var(--b9);font-weight:400;margin:28px 0 4px;text-align:center}
+.pp .sub{font-size:13px;color:var(--t2);text-align:center;margin-bottom:16px;line-height:1.5}
+.srch{width:100%;height:46px;border-radius:14px;border:1.5px solid var(--bd);background:var(--card);padding:0 14px 0 40px;font-size:14px;font-family:var(--fb);color:var(--t);outline:none;margin-bottom:12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%238A96A5' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.156a5 5 0 1 1 0-10 5 5 0 0 1 0 10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:14px center}.srch:focus{border-color:#5B9BD5;box-shadow:0 0 0 3px var(--b50)}.srch::placeholder{color:var(--t3)}
+.loc-btn{display:flex;align-items:center;gap:6px;background:var(--b50);border:1px solid #D6E5F5;border-radius:10px;padding:8px 12px;font-size:12px;color:var(--b6);font-weight:500;font-family:var(--fb);cursor:pointer;margin-bottom:14px;width:fit-content}
+.parish-list{flex:1;overflow-y:auto;scrollbar-width:none}.parish-list::-webkit-scrollbar{display:none}
+.parish-card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:8px;border:1.5px solid var(--bl);cursor:pointer;transition:.2s}.parish-card:hover{border-color:#AECBEB;box-shadow:0 2px 12px rgba(15,40,64,.06)}.parish-card.sel{border-color:var(--b6);background:var(--b50)}
+.parish-card h3{font-family:var(--fd);font-size:17px;color:var(--t);font-weight:500;margin-bottom:2px}
+.parish-card .addr{font-size:12px;color:var(--t3);margin-bottom:6px}
+.parish-card .tags{display:flex;gap:4px;flex-wrap:wrap}
+.parish-card .tag{font-size:10px;padding:2px 8px;border-radius:8px;background:var(--bl);color:var(--t2);font-weight:500}
+.pp-skip{text-align:center;padding:12px 0;font-size:12px;color:var(--t3)}.pp-skip a{color:var(--b6);cursor:pointer;text-decoration:underline}
+/* Login */
+.lg{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center;background:linear-gradient(175deg,#F5F8FB,#E8EFF6,#DCE6F0);position:relative}
+.lg .bk{position:absolute;top:8px;left:20px;background:none;border:none;color:var(--b6);font-size:14px;font-weight:500;font-family:var(--fb);cursor:pointer}
+.lg .tt{font-family:var(--fd);font-size:32px;font-weight:300;color:var(--b7);margin-bottom:4px}
+.lg .lsub{font-size:13px;color:var(--b6);font-weight:600;margin-bottom:36px}
+.lg input{width:100%;height:52px;border-radius:16px;border:1.5px solid var(--bd);background:var(--card);padding:0 18px;font-size:16px;font-family:var(--fb);color:var(--t);outline:none;text-align:center;margin-bottom:14px}.lg input:focus{border-color:#5B9BD5;box-shadow:0 0 0 3px var(--b50)}.lg input::placeholder{color:var(--t3)}
+.parish-badge{display:inline-flex;align-items:center;gap:6px;background:var(--b50);border:1px solid #D6E5F5;border-radius:20px;padding:6px 14px 6px 10px;font-size:12px;color:var(--b6);font-weight:500;margin-bottom:20px}
+.parish-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--grn)}
+/* Feed Header */
+.fh{padding:10px 16px 8px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;background:rgba(240,244,248,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--bl)}
+.fh h1{font-family:var(--fd);font-size:22px;color:var(--b9);font-weight:400}
+.fh .par{font-size:10px;color:var(--t3);font-weight:500}
+.fts{display:flex}.ft-b{height:28px;padding:0 10px;border-radius:14px;border:none;background:none;color:var(--t3);font-size:10px;font-weight:600;font-family:var(--fb);cursor:pointer;letter-spacing:.4px;text-transform:uppercase;transition:.2s}.ft-b.a{background:var(--b6);color:#fff}
+/* Post */
+.po{background:var(--card);border-bottom:1px solid var(--bl);padding-bottom:4px}
+.po-h{display:flex;align-items:center;gap:8px;padding:10px 14px 6px}
+.av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:13px;color:#fff;font-weight:500;flex-shrink:0}
+.po-u{font-size:12px;font-weight:600;color:var(--t)}.po-t{font-size:10px;color:var(--t3)}
+.po-c{margin-left:auto;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:2px 7px;border-radius:4px}
+.po-b{padding:0 14px 10px}.po-hl{font-family:var(--fd);font-size:18px;font-weight:500;color:var(--t);line-height:1.35;margin-bottom:4px}.po-tx{font-size:13px;color:var(--t2);line-height:1.55;font-weight:300}
+.po-s{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--b6);background:var(--b50);padding:3px 9px 3px 3px;border-radius:12px;margin-top:6px;font-weight:500}.po-s svg{flex-shrink:0}
+.po-pc{font-size:11px;color:var(--t3);padding:0 14px 4px;font-weight:500}
+.po-a{display:flex;align-items:center;padding:4px 14px 8px;gap:2px}
+.ab{display:flex;align-items:center;gap:4px;background:none;border:none;cursor:pointer;font-size:12px;color:var(--t2);font-family:var(--fb);padding:5px 8px;border-radius:8px;transition:.15s;font-weight:400}.ab:hover{background:var(--b50)}.ab.pr{color:var(--b6);font-weight:600}.ab.fv{color:var(--g)}.ab .ic{font-size:16px;line-height:1}.ab .ct{font-size:11px}.sp{flex:1}
+/* Mass Intentions */
+.mi-page{padding:16px}
+.mi-page h2{font-family:var(--fd);font-size:26px;color:var(--b9);font-weight:400;margin-bottom:16px}
+.mi-video{width:100%;height:160px;border-radius:16px;background:linear-gradient(135deg,#1E4F7A,#2C6AA0);display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:14px;cursor:pointer;position:relative;overflow:hidden}
+.mi-video .play{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid rgba(255,255,255,.4);margin-bottom:6px;transition:.2s}
+.mi-video:hover .play{background:rgba(255,255,255,.3);transform:scale(1.05)}
+.mi-video .vtxt{color:rgba(255,255,255,.9);font-size:13px;font-weight:500}
+.mi-video .vdur{color:rgba(255,255,255,.5);font-size:11px;margin-top:2px}
+.mi-card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;border:1px solid var(--bl)}
+.mi-card h3{font-family:var(--fd);font-size:18px;color:var(--t);font-weight:500;margin-bottom:6px}
+.mi-card p{font-size:12px;color:var(--t2);line-height:1.5}
+.mi-card label{display:block;font-size:10px;font-weight:700;color:var(--t2);letter-spacing:.7px;text-transform:uppercase;margin:10px 0 4px}
+.mi-card input,.mi-card select,.mi-card textarea{width:100%;height:40px;border-radius:10px;border:1.5px solid var(--bd);background:var(--card);padding:0 12px;font-size:14px;font-family:var(--fb);color:var(--t);outline:none}.mi-card input:focus,.mi-card select:focus,.mi-card textarea:focus{border-color:#5B9BD5}
+.mi-card textarea{height:60px;padding:8px 12px;resize:none}
+.mi-card select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238A96A5' viewBox='0 0 16 16'%3E%3Cpath d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:calc(100% - 12px) center}
+/* Calendar */
+.cal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-hdr .cal-title{font-family:var(--fd);font-size:16px;color:var(--t);font-weight:500}
+.cal-nav{display:flex;gap:4px}
+.cal-nav button{width:30px;height:30px;border-radius:8px;border:1px solid var(--bd);background:var(--card);font-size:14px;cursor:pointer;color:var(--t2);display:flex;align-items:center;justify-content:center;transition:.15s}.cal-nav button:hover{background:var(--b50);border-color:#AECBEB}
+.cal-week{display:flex;gap:4px;margin-bottom:6px}
+.cal-day{flex:1;text-align:center}
+.cal-day .cd-name{font-size:9px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px}
+.cal-day .cd-num{width:100%;height:28px;border-radius:8px;border:1px solid var(--bl);background:var(--bg);font-size:12px;font-weight:600;font-family:var(--fb);color:var(--t2);cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center}
+.cal-day .cd-num:hover{border-color:#AECBEB;background:var(--b50)}
+.cal-day .cd-num.today{border-color:var(--b6);color:var(--b6);font-weight:700}
+.cal-day .cd-num.sel{background:var(--b6);color:#fff;border-color:var(--b6)}
+.cal-slots{margin-top:8px}
+.cal-slots .cs-label{font-size:10px;font-weight:700;color:var(--t2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px}
+.slot-list{display:flex;flex-wrap:wrap;gap:5px}
+.slot{height:34px;padding:0 12px;border-radius:10px;border:1.5px solid var(--bd);background:var(--card);font-size:12px;font-weight:500;font-family:var(--fb);color:var(--t);cursor:pointer;transition:.15s;display:flex;align-items:center;gap:4px}
+.slot:hover{border-color:#AECBEB;background:var(--b50)}
+.slot.sel{border-color:var(--b6);background:var(--b50);color:var(--b6);font-weight:600}
+.slot.taken{border-color:var(--bl);background:var(--bl);color:var(--t3);cursor:not-allowed;text-decoration:line-through;opacity:.5}
+.slot .dot-open{width:6px;height:6px;border-radius:50%;background:var(--grn)}
+.slot .dot-taken{width:6px;height:6px;border-radius:50%;background:var(--t3)}
+.slot-legend{display:flex;gap:12px;margin-top:8px;font-size:10px;color:var(--t3)}
+.slot-legend span{display:flex;align-items:center;gap:3px}
+.mi-contact{display:flex;gap:8px;margin-top:8px}
+.mi-cbtn{flex:1;height:40px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);font-size:12px;font-weight:600;font-family:var(--fb);color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;transition:.15s}.mi-cbtn:hover{border-color:#AECBEB;background:var(--b50)}
+.offering-box{background:var(--gl);border:1.5px solid var(--g);border-radius:12px;padding:12px;text-align:center;margin-top:10px}
+.offering-box .amt{font-family:var(--fd);font-size:28px;color:var(--g);font-weight:500}
+.offering-box .lbl{font-size:11px;color:var(--t2);margin-top:2px}
+/* Give */
+.gv-page{padding:16px}
+.gv-page h2{font-family:var(--fd);font-size:26px;color:var(--b9);font-weight:400;margin-bottom:6px}
+.gv-page .gv-par{font-size:12px;color:var(--t3);margin-bottom:16px}
+.gv-card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:10px;border:1px solid var(--bl);cursor:pointer;transition:.2s}.gv-card:hover{border-color:#AECBEB}
+.gv-card h3{font-family:var(--fd);font-size:17px;color:var(--t);font-weight:500;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.gv-card p{font-size:13px;color:var(--t2);line-height:1.5}
+.gv-card .gv-ic{font-size:20px}
+.gv-amts{display:flex;gap:6px;margin:12px 0 8px;flex-wrap:wrap}
+.gv-amt{height:38px;padding:0 16px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);font-size:14px;font-weight:600;font-family:var(--fb);color:var(--t);cursor:pointer;transition:.15s}.gv-amt.sel{border-color:var(--b6);background:var(--b50);color:var(--b6)}.gv-amt:hover{border-color:#AECBEB}
+.gv-freq{display:flex;gap:6px;margin-bottom:12px}
+.gv-fb{flex:1;height:34px;border-radius:10px;border:1.5px solid var(--bd);background:var(--card);font-size:11px;font-weight:600;font-family:var(--fb);color:var(--t2);cursor:pointer;transition:.15s}.gv-fb.sel{border-color:var(--grn);background:#EBF5EF;color:var(--grn)}
+.campaign{background:linear-gradient(135deg,var(--b50),#F5F0E8);border-radius:16px;padding:14px;margin-bottom:10px;border:1px solid #D6E5F5}
+.campaign h4{font-family:var(--fd);font-size:16px;color:var(--t);font-weight:500;margin-bottom:4px}
+.campaign p{font-size:12px;color:var(--t2);margin-bottom:8px}
+.prog-bar{height:8px;background:var(--bl);border-radius:4px;overflow:hidden;margin-bottom:4px}.prog-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--b6),#5B9BD5)}
+.prog-txt{display:flex;justify-content:space-between;font-size:11px;color:var(--t3);font-weight:500}
+/* Account */
+.ac{padding:16px}.ac-h{text-align:center;padding:12px 0 20px}
+.ac-a{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#5B9BD5,var(--b6));display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;font-family:var(--fd);margin:0 auto 10px}
+.ac-n{font-family:var(--fd);font-size:20px;color:var(--b9)}.ac-j{font-size:11px;color:var(--t3);margin-top:2px}
+.ac-pb{display:inline-flex;align-items:center;gap:4px;background:var(--b50);border-radius:12px;padding:4px 10px;font-size:11px;color:var(--b6);font-weight:500;margin-top:6px}.ac-pb .dot{width:6px;height:6px;border-radius:50%;background:var(--grn)}
+.sts{display:flex;gap:1px;background:var(--bl);border-radius:14px;overflow:hidden;margin-bottom:20px}.st{flex:1;background:var(--card);padding:12px 6px;text-align:center}.st-n{font-size:18px;font-weight:600;color:var(--b7)}.st-l{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.4px;font-weight:600;margin-top:2px}
+.mn{background:var(--card);border-radius:14px;border:1px solid var(--bl);overflow:hidden;margin-bottom:8px}
+.mi-r{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;cursor:pointer;transition:.15s;border-bottom:1px solid var(--bl)}.mi-r:last-child{border-bottom:none}.mi-r:hover{background:var(--b50)}
+.mi-l{display:flex;align-items:center;gap:8px}.mi-i{width:30px;height:30px;border-radius:8px;background:var(--b50);display:flex;align-items:center;justify-content:center;font-size:14px}.mi-t{font-size:13px;color:var(--t)}
+.lo-b{width:100%;height:40px;border-radius:14px;background:none;border:1.5px solid var(--ur);color:var(--ur);font-size:12px;font-weight:600;font-family:var(--fb);cursor:pointer;margin-top:14px}
+/* Wings */
+.fw{position:absolute;pointer-events:none;z-index:200;animation:fly 2.8s cubic-bezier(.22,.61,.36,1) forwards;filter:drop-shadow(0 2px 8px rgba(93,155,213,.3))}
+.fw .go{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,rgba(200,162,78,.4),transparent 70%);animation:gp .7s ease-in-out 2}
+.wl-a{animation:wfl .3s ease-in-out 4;transform-origin:right center}
+.wr-a{animation:wfr .3s ease-in-out 4;transform-origin:left center}
+/* Flash effect */
+.flash-overlay{position:absolute;top:0;left:0;right:0;bottom:0;z-index:300;pointer-events:none;background:radial-gradient(circle at 50% 40%,rgba(200,162,78,.6),rgba(255,255,255,.9));animation:flash-in 1.2s ease-out forwards}
+@keyframes flash-in{0%{opacity:0}15%{opacity:1}40%{opacity:.8}100%{opacity:0}}
+.pray-all{margin:0 14px 6px;padding:14px 16px;background:linear-gradient(135deg,#F5EDD4,#FFF8E8);border:1.5px solid var(--g);border-radius:14px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}.pray-all:hover{box-shadow:0 2px 12px rgba(200,162,78,.2);transform:translateY(-1px)}
+.pray-all .pa-icon{font-size:24px;flex-shrink:0}
+.pray-all .pa-txt{font-family:var(--fd);font-size:16px;color:var(--b7);font-weight:500;line-height:1.3}
+.pray-all .pa-sub{font-size:11px;color:var(--t3);font-weight:400;font-family:var(--fb);margin-top:1px}
+.pray-all .pa-btn{margin-left:auto;height:34px;padding:0 14px;border-radius:17px;background:var(--g);color:#fff;border:none;font-size:12px;font-weight:600;font-family:var(--fb);cursor:pointer;flex-shrink:0;transition:.15s}.pray-all .pa-btn:hover{background:#B8922E}
+.pray-all .pa-btn.done{background:var(--b50);color:var(--b6)}
+/* Saint icons */
+.si{display:inline-block;vertical-align:middle}
+@keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ci{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fly{0%{opacity:1;transform:translateY(0) translateX(0) scale(1)}10%{opacity:1;transform:translateY(-20px) translateX(15px) scale(1.15)}25%{opacity:1;transform:translateY(-80px) translateX(-20px) scale(1.1)}40%{opacity:.95;transform:translateY(-170px) translateX(25px) scale(1.05)}55%{opacity:.9;transform:translateY(-280px) translateX(-18px) scale(1)}70%{opacity:.75;transform:translateY(-400px) translateX(20px) scale(.9)}85%{opacity:.5;transform:translateY(-540px) translateX(-12px) scale(.75)}100%{opacity:0;transform:translateY(-700px) translateX(0) scale(.5)}}
+@keyframes gp{0%,100%{opacity:.3;transform:translate(-50%,-50%) scale(1)}50%{opacity:.7;transform:translate(-50%,-50%) scale(1.3)}}
+@keyframes wfl{0%,100%{transform:scaleX(1) rotate(0)}50%{transform:scaleX(.8) rotate(-8deg)}}
+@keyframes wfr{0%,100%{transform:scaleX(1) rotate(0)}50%{transform:scaleX(.8) rotate(8deg)}}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(93,155,213,.3)}70%{box-shadow:0 0 0 12px rgba(93,155,213,0)}100%{box-shadow:0 0 0 0 rgba(93,155,213,0)}}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+<div class="sb"><span>9:41</span><div style="display:flex;gap:6px;align-items:center;font-size:12px">●●●● WiFi 🔋</div></div>
+
+<!-- WELCOME -->
+<div class="wl" id="s-wl">
+<div class="gw"></div><div class="ct">
+<svg width="44" height="44" viewBox="0 0 48 48" fill="none" style="margin-bottom:20px"><rect x="18" y="4" width="12" height="40" rx="2" fill="#2C6AA0" fill-opacity=".12" stroke="#2C6AA0" stroke-width="1.5"/><rect x="4" y="16" width="40" height="12" rx="2" fill="#2C6AA0" fill-opacity=".12" stroke="#2C6AA0" stroke-width="1.5"/><rect x="20" y="6" width="8" height="36" rx="1" fill="#2C6AA0" fill-opacity=".3"/><rect x="6" y="18" width="36" height="8" rx="1" fill="#2C6AA0" fill-opacity=".3"/></svg>
+<div class="lo">Precarii</div>
+<div class="tg">Your Parish Prayer Community</div>
+<div class="vs">"For where two or three gather in my name, there am I with them."</div>
+<div class="rf">— Matthew 18:20</div>
+<div class="ds">Pray together. Request Mass intentions. Support your parish. One app for your Catholic community.</div>
+<button class="btn" onclick="go('pp')">Get Started</button>
+<button class="btn bto" onclick="quickLogin()">I Have an Account</button>
+<div class="ft">In communion with the Holy Catholic Church</div>
+</div></div>
+
+<!-- PARISH PICKER -->
+<div class="pp hid" id="s-pp">
+<button class="bk" onclick="go('wl')">← Back</button>
+<h2>Find Your Parish</h2>
+<div class="sub">Join your parish's prayer and support community</div>
+<input class="srch" id="p-search" placeholder="Search by name, city, or zip..." oninput="filterParishes()">
+<button class="loc-btn" onclick="filterParishes()">📍 Use my location</button>
+<div class="parish-list" id="p-list"></div>
+<div style="padding:8px 0 12px"><input class="srch" id="p-name" placeholder="Your display name (optional)" style="background-image:none;padding:0 14px;text-align:center;margin-bottom:8px"><button class="btn" id="p-join" disabled onclick="joinParish()">Join This Parish</button></div>
+<div class="pp-skip"><a onclick="skipParish()">I'm not connected to a parish</a> · <a onclick="skipParish()">Skip for now</a></div>
+</div>
+
+<!-- LOGIN/CONFIRM -->
+<div class="lg hid" id="s-lg">
+<button class="bk" onclick="go('pp')">← Back</button>
+<svg width="40" height="40" viewBox="0 0 48 48" fill="none" style="margin-bottom:16px"><rect x="18" y="4" width="12" height="40" rx="2" fill="#2C6AA0" fill-opacity=".12" stroke="#2C6AA0" stroke-width="1.5"/><rect x="4" y="16" width="40" height="12" rx="2" fill="#2C6AA0" fill-opacity=".12" stroke="#2C6AA0" stroke-width="1.5"/><rect x="20" y="6" width="8" height="36" rx="1" fill="#2C6AA0" fill-opacity=".3"/><rect x="6" y="18" width="36" height="8" rx="1" fill="#2C6AA0" fill-opacity=".3"/></svg>
+<div class="tt">You're All Set</div>
+<div class="lsub" id="lg-par"></div>
+<div id="lg-name" style="font-family:var(--fd);font-size:22px;color:var(--t);margin-bottom:32px"></div>
+<button class="btn" onclick="login()">Start Praying</button>
+</div>
+
+<!-- APP -->
+<div class="hid" id="s-app">
+<!-- PRAYER WALL -->
+<div class="sc" id="t-pray"><div class="fh"><div><h1>Prayer Wall</h1><div class="par" id="fh-par"></div></div><div class="fts"><button class="ft-b a">Parish</button><button class="ft-b">Public</button><button class="ft-b">Starred</button></div></div>
+<div style="height:8px"></div>
+<div class="pray-all" id="pray-all-box">
+<div class="pa-icon">🕊️</div>
+<div><div class="pa-txt">Pray for All Petitions</div><div class="pa-sub">Lift every intention on Precarii</div></div>
+<button class="pa-btn" id="pa-btn" onclick="prayForAll(event)">🙏 Pray</button>
+</div>
+<div id="feed"></div><div style="padding:12px 14px"><button class="btn bsm" onclick="tab('create')" style="background:var(--b6)">+ Post a Prayer Intention</button></div></div>
+<!-- MASS INTENTIONS -->
+<div class="sc hid" id="t-mass"><div class="mi-page"><h2>Mass Intentions</h2>
+<div class="mi-video" onclick="alert('Video would play: What is a Mass Intention? (90 sec)')"><div class="play">▶</div><div class="vtxt">What is a Mass Intention?</div><div class="vdur">1:30 · Watch before requesting</div></div>
+<div class="mi-card"><h3>Request a Mass Intention</h3><p>Select an available Mass time, then fill in your intention details.</p>
+<label>1. Choose a Mass</label>
+<div class="cal-hdr"><div class="cal-title" id="cal-month"></div><div class="cal-nav"><button onclick="calNav(-1)">‹</button><button onclick="calNav(1)">›</button></div></div>
+<div class="cal-week" id="cal-week"></div>
+<div class="cal-slots" id="cal-slots"></div>
+<label>2. Intention Details</label>
+<input type="text" id="mi-for" placeholder="e.g. Repose of the soul of John Smith">
+<label>Living or Deceased</label>
+<select><option>Deceased</option><option>Living</option></select>
+<label>Notes (optional)</label>
+<textarea placeholder="Any special requests or details..."></textarea>
+<div class="offering-box"><div class="amt">$10</div><div class="lbl">Suggested offering · set by your parish</div></div>
+<button class="btn" style="margin-top:12px" id="mi-submit" disabled onclick="submitMI()">Submit Request</button>
+</div>
+<!-- Offering page after submit -->
+<div class="mi-card hid" id="mi-offering-page">
+<div style="text-align:center;margin-bottom:16px"><div style="font-size:40px;margin-bottom:8px">✓</div><div style="font-family:var(--fd);font-size:20px;color:var(--t);font-weight:500">Intention Submitted</div><div style="font-size:12px;color:var(--t3);margin-top:4px" id="mi-confirm-txt"></div></div>
+<div style="background:linear-gradient(135deg,#F5EDD4,#FFF8E8);border:1.5px solid var(--g);border-radius:14px;padding:16px;text-align:center;margin-bottom:16px"><div style="font-size:12px;color:var(--t2);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Suggested Offering</div><div style="font-family:var(--fd);font-size:36px;color:var(--g);font-weight:500">$10</div><div style="font-size:11px;color:var(--t3);margin-top:2px">Offerings support your parish and its priests</div></div>
+<div style="display:flex;gap:6px;margin-bottom:14px"><button class="gv-amt sel" onclick="selOff(this)">$5</button><button class="gv-amt" onclick="selOff(this)" style="border-color:var(--b6);background:var(--b50);color:var(--b6)">$10</button><button class="gv-amt" onclick="selOff(this)">$20</button><button class="gv-amt" onclick="selOff(this)">Other</button></div>
+<label>Card Number</label>
+<input type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)" style="font-variant-numeric:tabular-nums;letter-spacing:1px">
+<div style="display:flex;gap:8px"><div style="flex:1"><label>Expiry</label><input type="text" placeholder="MM / YY" maxlength="7" oninput="fmtExp(this)"></div><div style="flex:1"><label>CVC</label><input type="text" placeholder="123" maxlength="4"></div></div>
+<label>Name on Card</label>
+<input type="text" placeholder="John Smith">
+<div style="display:flex;align-items:center;gap:6px;margin:12px 0 4px;font-size:11px;color:var(--t3)"><svg width="14" height="14" viewBox="0 0 16 16" fill="var(--t3)"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H3.5A1.5 1.5 0 0 0 2 7.5v6A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12.5 6H11.5V4.5A3.5 3.5 0 0 0 8 1zm2 5V4.5a2 2 0 1 0-4 0V6h4z"/></svg> Secure payment · encrypted end-to-end</div>
+<button class="btn" style="margin-top:10px" onclick="payOffering()">Pay $10 Offering</button>
+<button style="width:100%;height:40px;border:none;background:none;color:var(--t3);font-size:13px;font-family:var(--fb);cursor:pointer;margin-top:6px" onclick="skipOffering()">Skip for now</button>
+</div>
+<!-- Thank you page -->
+<div class="mi-card hid" id="mi-thankyou" style="text-align:center;padding:32px 16px">
+<div style="font-size:48px;margin-bottom:12px">🕊️</div>
+<div style="font-family:var(--fd);font-size:22px;color:var(--t);font-weight:500;margin-bottom:6px">Thank You</div>
+<div style="font-size:13px;color:var(--t2);line-height:1.5;margin-bottom:6px" id="mi-ty-txt"></div>
+<div style="font-size:12px;color:var(--t3);font-style:italic;margin-bottom:20px">"The Holy Sacrifice of the Mass is the highest prayer that exists."</div>
+<button class="btn bsm" onclick="resetMI()">Request Another Intention</button>
+</div>
+<div class="mi-card"><h3>Contact Your Parish</h3><p>Have questions about Mass intentions? Reach out directly.</p><div class="mi-contact"><button class="mi-cbtn">📞 Call</button><button class="mi-cbtn">✉️ Email</button><button class="mi-cbtn">🌐 Website</button></div></div>
+</div></div>
+<!-- GIVE -->
+<div class="sc hid" id="t-give"><div class="gv-page" id="gv-main"><h2>Give</h2><div class="gv-par" id="gv-par"></div>
+<div class="campaign"><h4>🏗️ Roof Restoration Fund</h4><p>Help us repair the church roof before winter.</p><div class="prog-bar"><div class="prog-fill" style="width:68%"></div></div><div class="prog-txt"><span>$34,000 raised</span><span>$50,000 goal</span></div><button class="btn bsm" style="margin-top:10px" onclick="openPay('Roof Restoration Fund','🏗️')">Contribute</button></div>
+<div class="gv-card" onclick="openPay('Sunday Offertory','⛪')"><h3><span class="gv-ic">⛪</span> Sunday Offertory</h3><p>Your weekly contribution to parish operations.</p><button class="btn bsm" style="margin-top:8px" onclick="event.stopPropagation();openPay('Sunday Offertory','⛪')">Give Now</button></div>
+<div class="gv-card" onclick="openPay('St. Vincent de Paul Fund','🤝')"><h3><span class="gv-ic">🤝</span> St. Vincent de Paul Fund</h3><p>Support the poor and vulnerable in your community.</p><button class="btn bsm bto" style="margin-top:8px" onclick="event.stopPropagation();openPay('St. Vincent de Paul Fund','🤝')">Donate</button></div>
+<div class="gv-card" onclick="openPay('Christmas Flowers','🎄')"><h3><span class="gv-ic">🎄</span> Christmas Flowers</h3><p>Help beautify the church for the Christmas season.</p><button class="btn bsm bto" style="margin-top:8px" onclick="event.stopPropagation();openPay('Christmas Flowers','🎄')">Donate</button></div>
+<div class="gv-card" onclick="openPay('Seminarian Fund','📿')"><h3><span class="gv-ic">📿</span> Seminarian Fund</h3><p>Support the formation of future priests for our diocese.</p><button class="btn bsm bto" style="margin-top:8px" onclick="event.stopPropagation();openPay('Seminarian Fund','📿')">Donate</button></div>
+<div class="gv-card"><h3><span class="gv-ic">📋</span> Giving History</h3><p>View your receipts and donation history.</p></div>
+</div>
+<!-- PAYMENT PAGE -->
+<div class="hid" id="gv-pay" style="padding:16px">
+<button style="background:none;border:none;color:var(--b6);font-size:14px;font-weight:500;font-family:var(--fb);cursor:pointer;margin-bottom:12px" onclick="closePay()">← Back to Give</button>
+<div style="text-align:center;margin-bottom:16px"><div style="font-size:36px;margin-bottom:6px" id="gv-pay-icon"></div><div style="font-family:var(--fd);font-size:22px;color:var(--t);font-weight:500" id="gv-pay-title"></div><div style="font-size:12px;color:var(--t3);margin-top:2px" id="gv-pay-par"></div></div>
+<div class="mi-card" style="margin-bottom:0">
+<label>Amount</label>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
+<button class="gv-amt" onclick="selPayAmt(this,10)">$10</button>
+<button class="gv-amt sel" onclick="selPayAmt(this,25)" style="border-color:var(--b6);background:var(--b50);color:var(--b6)">$25</button>
+<button class="gv-amt" onclick="selPayAmt(this,50)">$50</button>
+<button class="gv-amt" onclick="selPayAmt(this,100)">$100</button>
+<button class="gv-amt" onclick="selPayAmt(this,250)">$250</button>
+<button class="gv-amt" onclick="selPayAmt(this,0)">Other</button>
+</div>
+<div class="hid" id="gv-custom-wrap" style="margin-bottom:12px"><input type="text" id="gv-custom-amt" placeholder="Enter amount" style="width:100%;height:40px;border-radius:10px;border:1.5px solid var(--bd);background:var(--card);padding:0 12px;font-size:16px;font-family:var(--fb);color:var(--t);outline:none;text-align:center" oninput="updatePayBtn()"></div>
+<label>Frequency</label>
+<div style="display:flex;gap:6px;margin-bottom:14px">
+<button class="gv-fb" onclick="selPayFreq(this,'one-time')">One-time</button>
+<button class="gv-fb sel" onclick="selPayFreq(this,'weekly')" style="border-color:var(--grn);background:#EBF5EF;color:var(--grn)">Weekly</button>
+<button class="gv-fb" onclick="selPayFreq(this,'biweekly')">Biweekly</button>
+<button class="gv-fb" onclick="selPayFreq(this,'monthly')">Monthly</button>
+</div>
+<div style="height:1px;background:var(--bl);margin:4px 0 12px"></div>
+<label>Card Number</label>
+<input type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)" style="font-variant-numeric:tabular-nums;letter-spacing:1px">
+<div style="display:flex;gap:8px"><div style="flex:1"><label>Expiry</label><input type="text" placeholder="MM / YY" maxlength="7" oninput="fmtExp(this)"></div><div style="flex:1"><label>CVC</label><input type="text" placeholder="123" maxlength="4"></div></div>
+<label>Name on Card</label>
+<input type="text" placeholder="John Smith">
+<div style="display:flex;align-items:center;gap:6px;margin:10px 0 4px;font-size:11px;color:var(--t3)"><svg width="14" height="14" viewBox="0 0 16 16" fill="var(--t3)"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H3.5A1.5 1.5 0 0 0 2 7.5v6A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12.5 6H11.5V4.5A3.5 3.5 0 0 0 8 1zm2 5V4.5a2 2 0 1 0-4 0V6h4z"/></svg> Secure payment · encrypted end-to-end</div>
+<button class="btn" style="margin-top:10px" id="gv-pay-btn" onclick="completePayment()">Give $25 Weekly</button>
+</div>
+</div>
+<!-- GIVE THANK YOU -->
+<div class="hid" id="gv-thanks" style="padding:16px;text-align:center">
+<div style="padding:60px 20px">
+<div style="font-size:48px;margin-bottom:12px">💝</div>
+<div style="font-family:var(--fd);font-size:24px;color:var(--t);font-weight:500;margin-bottom:8px">Thank You!</div>
+<div style="font-size:14px;color:var(--t2);line-height:1.5;margin-bottom:6px" id="gv-ty-txt"></div>
+<div style="font-size:12px;color:var(--t3);font-style:italic;margin-bottom:24px">"Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver."</div>
+<div style="font-size:11px;color:var(--t3);margin-bottom:24px">— 2 Corinthians 9:7</div>
+<button class="btn bsm" onclick="closePay()">Back to Give</button>
+</div>
+</div>
+</div>
+<!-- CREATE -->
+<div class="sc hid" id="t-create"><div style="padding:16px"><div style="font-family:var(--fd);font-size:26px;color:var(--b9);font-weight:400;margin-bottom:16px">Post a Prayer</div>
+<div style="font-size:10px;font-weight:700;color:var(--t2);letter-spacing:.7px;text-transform:uppercase;margin-bottom:4px">Headline</div>
+<input type="text" id="c-hl" placeholder="What do you need prayer for?" oninput="ckCr()" style="width:100%;height:46px;border-radius:10px;border:1.5px solid var(--bd);background:var(--card);padding:0 12px;font-size:15px;font-family:var(--fd);font-weight:500;color:var(--t);outline:none;margin-bottom:12px">
+<div style="font-size:10px;font-weight:700;color:var(--t2);letter-spacing:.7px;text-transform:uppercase;margin-bottom:4px">Details</div>
+<textarea id="c-bd" placeholder="Share more about your intention..." style="width:100%;height:90px;border-radius:10px;border:1.5px solid var(--bd);background:var(--card);padding:10px 12px;font-size:13px;font-family:var(--fb);color:var(--t);outline:none;resize:none;line-height:1.5;margin-bottom:12px"></textarea>
+<div style="font-size:10px;font-weight:700;color:var(--t2);letter-spacing:.7px;text-transform:uppercase;margin-bottom:4px">Category</div>
+<div class="cps" id="c-cats" style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px"></div>
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:10px 12px;background:var(--card);border-radius:10px;border:1px solid var(--bl)"><input type="checkbox" id="c-anon" style="width:16px;height:16px"><label for="c-anon" style="font-size:13px;color:var(--t2);cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400;margin:0">Post anonymously</label></div>
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:10px 12px;background:var(--card);border-radius:10px;border:1px solid var(--bl)"><input type="checkbox" id="c-priv" style="width:16px;height:16px" checked><label for="c-priv" style="font-size:13px;color:var(--t2);cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400;margin:0">Parish only (not public)</label></div>
+<button class="btn" id="c-sub" disabled onclick="doPost()">Share Prayer Intention</button>
+</div></div>
+<!-- ACCOUNT -->
+<div class="sc hid" id="t-account"><div class="ac"><div class="ac-h"><div class="ac-a" id="aa-av"></div><div class="ac-n" id="aa-nm"></div><div class="ac-j">Joined February 2026</div><div class="ac-pb" id="aa-par"><span class="dot"></span><span id="aa-pn"></span></div></div><div class="sts"><div class="st"><div class="st-n" id="ss-p">0</div><div class="st-l">Prayed</div></div><div class="st"><div class="st-n" id="ss-o">0</div><div class="st-l">Posted</div></div><div class="st"><div class="st-n" id="ss-g">$0</div><div class="st-l">Given</div></div></div><div class="mn"><div class="mi-r"><div class="mi-l"><div class="mi-i">⛪</div><div class="mi-t">My Parish</div></div><span style="color:var(--t3)">→</span></div><div class="mi-r"><div class="mi-l"><div class="mi-i">🔔</div><div class="mi-t">Notifications</div></div><span style="color:var(--t3)">→</span></div><div class="mi-r"><div class="mi-l"><div class="mi-i">📋</div><div class="mi-t">Giving History</div></div><span style="color:var(--t3)">→</span></div><div class="mi-r"><div class="mi-l"><div class="mi-i">⚑</div><div class="mi-t">Daily Prayer Reminder</div></div><span style="color:var(--t3)">→</span></div><div class="mi-r"><div class="mi-l"><div class="mi-i">✎</div><div class="mi-t">Edit Profile</div></div><span style="color:var(--t3)">→</span></div></div><button class="lo-b" onclick="logout()">Sign Out</button></div></div>
+<!-- NAV -->
+<div class="nv">
+<button class="nb a" data-t="pray" onclick="tab('pray')"><span class="ni">🤲</span><span class="nl">Pray</span></button>
+<button class="nb" data-t="mass" onclick="tab('mass')"><span class="ni">✝️</span><span class="nl">Intentions</span></button>
+<button class="nb" data-t="give" onclick="tab('give')"><span class="ni">💝</span><span class="nl">Give</span></button>
+<button class="nb" data-t="account" onclick="tab('account')"><span class="ni">👤</span><span class="nl">Account</span></button>
+</div>
+</div>
+</div>
+
+<script>
+// DATA
+const PARISHES=[
+{id:"p1",name:"St. Mary's Cathedral",addr:"1111 Glendale Ave, Phoenix, AZ 85020",tags:["Daily Mass","Confession Sat 3pm","Adoration"]},
+{id:"p2",name:"Our Lady of Joy",addr:"36811 N Pima Rd, Carefree, AZ 85377",tags:["Sunday 8am, 10am","Bilingual","Youth Group"]},
+{id:"p3",name:"St. Thomas Aquinas",addr:"13720 W Thomas Rd, Avondale, AZ 85392",tags:["Daily Mass","RCIA","Knights of Columbus"]},
+{id:"p4",name:"Ss. Simon & Jude Cathedral",addr:"6351 N 27th Ave, Phoenix, AZ 85017",tags:["Cathedral","Daily Mass","School"]},
+{id:"p5",name:"Our Lady of Perpetual Help",addr:"7655 E Main St, Scottsdale, AZ 85251",tags:["Scottsdale","Sun 7:30am, 9am, 11am"]},
+{id:"p6",name:"St. Daniel the Prophet",addr:"1030 E Northern Ave, Scottsdale, AZ 85258",tags:["Scottsdale","Confession","Rosary"]},
+{id:"p7",name:"St. Bernadette",addr:"16245 N 60th St, Scottsdale, AZ 85254",tags:["Scottsdale","Daily Mass","Adoration"]}
+];
+const STS={mary:{s:"Virgin Mary",p:"All Humanity"},joseph:{s:"St. Joseph",p:"Workers & Fathers"},michael:{s:"St. Michael",p:"Protection"},therese:{s:"St. Thérèse",p:"Missionaries"},jude:{s:"St. Jude",p:"Desperate Cases"},faustina:{s:"St. Faustina",p:"Divine Mercy"},padre:{s:"Padre Pio",p:"Healing"}};
+const US={u1:{n:"Maria S.",a:"M",c:0},u2:{n:"Anonymous",a:"?",c:1},u3:{n:"Patricia M.",a:"P",c:2},u4:{n:"James T.",a:"J",c:3},u5:{n:"Elena R.",a:"E",c:4},u6:{n:"David K.",a:"D",c:5},u7:{n:"Sarah L.",a:"S",c:6},u8:{n:"Fr. Thomas",a:"T",c:7},u9:{n:"Rosa V.",a:"R",c:8}};
+const AVC=[["#5B9BD5","#2C6AA0"],["#9B6EC5","#6B3FA0"],["#4EAA6E","#2E7A4E"],["#D4A24E","#A8822E"],["#D4594E","#A4392E"],["#5E8FA8","#3E6F88"],["#C4866B","#94564B"],["#7A8B9A","#5A6B7A"],["#8B6EC5","#5B3E95"]];
+const CC={urgent:"#D4594E",health:"#4E8AD4",financial:"#4EAA6E",family:"#9B6EC5",grief:"#7A8B9A",gratitude:"#D4A24E",spiritual:"#5E8FA8",addiction:"#C4866B"};
+const CL={urgent:"Urgent",health:"Health",financial:"Financial",family:"Family",grief:"Grief",gratitude:"Thanksgiving",spiritual:"Spiritual",addiction:"Addiction"};
+const PS=[
+{id:1,uid:"u7",hl:"Surgery for my 7-year-old daughter",bd:"My daughter is having surgery tomorrow. She's only 7. Please cover her and her doctors in prayer.",ct:"urgent",st:"mary",pc:2104,cm:47,rp:12,t:"1h"},
+{id:2,uid:"u1",hl:"Chemotherapy round 3 for my mother",bd:"Please pray for my mother going through chemo. Third round this week.",ct:"health",st:"padre",pc:284,cm:18,rp:5,t:"2h"},
+{id:3,uid:"u6",hl:"Family lost everything in house fire",bd:"My neighbor's house caught fire last night. Family of five with nothing left.",ct:"urgent",st:"joseph",pc:1547,cm:63,rp:31,t:"4h"},
+{id:4,uid:"u2",hl:"Lost my job — three children to feed",bd:"I lost my job and have three children. Praying for God to open doors.",ct:"financial",st:"jude",pc:412,cm:22,rp:8,t:"5h"},
+{id:5,uid:"u4",hl:"Praise report — biopsy came back clear!",bd:"Thank you Lord! My biopsy came back clear! God heard your prayers.",ct:"gratitude",st:null,pc:892,cm:95,rp:44,t:"8h"},
+{id:6,uid:"u3",hl:"My son deployed overseas",bd:"Please pray for his safety and that he returns home soon.",ct:"urgent",st:"michael",pc:1023,cm:35,rp:19,t:"1d"},
+{id:7,uid:"u5",hl:"Grandmother passed — pray for comfort",bd:"She was 94 and lived a beautiful life of faith. Pray for our family.",ct:"grief",st:"mary",pc:341,cm:28,rp:7,t:"12h"},
+{id:8,uid:"u8",hl:"Discerning a call to religious life",bd:"Please pray for clarity and courage. Thy will be done.",ct:"spiritual",st:"therese",pc:198,cm:14,rp:3,t:"1d"},
+{id:9,uid:"u9",hl:"Marriage reconciliation",bd:"Separated four months. I believe God can restore what's broken.",ct:"family",st:"joseph",pc:567,cm:41,rp:15,t:"3h"}
+];
+
+function si(id,sz){const m={
+mary:`<svg width="${sz}" height="${sz}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1E4F7A" fill-opacity=".08"/><path d="M18 22C18 14 24 8 32 8s14 6 14 14l2 26c0 2-2 4-4 4H20c-2 0-4-2-4-4z" fill="#2C6AA0" fill-opacity=".5"/><ellipse cx="32" cy="28" rx="9" ry="10" fill="#FAECD8"/><ellipse cx="29" cy="27" rx="1.2" ry="1.5" fill="#3D2B1F"/><ellipse cx="35" cy="27" rx="1.2" ry="1.5" fill="#3D2B1F"/><circle cx="32" cy="18" r="14" fill="none" stroke="#C8A24E" stroke-width="1.2" stroke-opacity=".6"/></svg>`,
+joseph:`<svg width="${sz}" height="${sz}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#8B6914" fill-opacity=".08"/><path d="M22 38L20 56h24l-2-18" fill="#8B6914" fill-opacity=".4"/><ellipse cx="32" cy="28" rx="9" ry="10" fill="#FAECD8"/><path d="M25 32Q27 40 32 42 37 40 39 32" fill="#6B4E2A" fill-opacity=".6"/><circle cx="32" cy="18" r="14" fill="none" stroke="#C8A24E" stroke-width="1.2" stroke-opacity=".6"/><line x1="48" y1="10" x2="48" y2="54" stroke="#6B8E4E" stroke-width="1.5"/><circle cx="48" cy="10" r="3" fill="#FFF" stroke="#6B8E4E" stroke-width=".8"/></svg>`,
+michael:`<svg width="${sz}" height="${sz}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#D4594E" fill-opacity=".06"/><path d="M12 20C8 14 10 8 18 6c4 4 4 12 2 20" fill="#5B9BD5" fill-opacity=".3"/><path d="M52 20c4-6 2-12-6-14-4 4-4 12-2 20" fill="#5B9BD5" fill-opacity=".3"/><ellipse cx="32" cy="26" rx="8" ry="9" fill="#FAECD8"/><path d="M24 22c0-6 3-10 8-10s8 4 8 10" fill="#C8A24E" fill-opacity=".5"/><line x1="50" y1="16" x2="50" y2="50" stroke="#8A96A5" stroke-width="2"/><circle cx="32" cy="16" r="14" fill="none" stroke="#C8A24E" stroke-width="1.2" stroke-opacity=".6"/></svg>`,
+therese:`<svg width="${sz}" height="${sz}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#9B6EC5" fill-opacity=".06"/><path d="M20 30l-2 26h28l-2-26z" fill="#6B4E2A" fill-opacity=".5"/><path d="M22 22c0-8 4-12 10-12s10 4 10 12l1 12H21z" fill="#F5F0E8" fill-opacity=".8"/><ellipse cx="32" cy="26" rx="8" ry="9" fill="#FAECD8"/><circle cx="26" cy="42" r="3" fill="#D4594E" fill-opacity=".5"/><circle cx="32" cy="44" r="3" fill="#D4594E" fill-opacity=".4"/><circle cx="38" cy="42" r="3" fill="#D4594E" fill-opacity=".5"/><circle cx="32" cy="16" r="14" fill="none" stroke="#C8A24E" stroke-width="1.2" stroke-opacity=".6"/></svg>`,
+jude:`<svg width="${sz}" height="${sz}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#D4594E" fill-opacity=".06"/><path d="M22 36l-2 20h24l-2-20z" fill="#4E8AD4" fill-opacity=".4"/><ellipse cx="32" cy="26" rx="8" ry="9" fill="#FAECD8"/><path d="M26 30Q28 38 32 40 36 38 38 30" fill="#6B4E2A" fill-opacity=".5"/><path d="M30 6Q32 0 34 6 36 2 35 8 32 5 29 8z" fill="#D4A24E" fill-opacity=".7"/><circle cx="32" cy="16" r="14" fill="none" stroke="#C8A24E" stroke-width="1.2" stroke-opacity=".6"/></svg>`,
+faustina:`<svg width="${sz}" height="${sz}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#D4A24E" fill-opacity=".06"/><path d="M20 28l-2 28h28l-2-28z" fill="#2A2A2A" fill-opacity=".6"/><path d="M22 24c0-8 4-12 10-12s10 4 10 12l1 8H21z" fill="#F5F0E8" fill-opacity=".8"/><ellipse cx="32" cy="26" rx="8" ry="9" fill="#FAECD8"/><line x1="28" y1="40" x2="24" y2="52" stroke="#D4594E" stroke-width="1.5" stroke-opacity=".5"/><line x1="36" y1="40" x2="40" y2="52" stroke="#F5F0E8" stroke-width="1.5" stroke-opacity=".5"/><circle cx="32" cy="16" r="14" fill="none" stroke="#C8A24E" stroke-width="1.2" stroke-opacity=".6"/></svg>`,
+padre:`<svg width="${sz}" height="${sz}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#6B4E2A" fill-opacity=".06"/><path d="M22 34l-4 22h28l-4-22z" fill="#6B4E2A" fill-opacity=".5"/><path d="M24 26c-2-10 2-16 8-16s10 6 8 16l2 6H22z" fill="#6B4E2A" fill-opacity=".4"/><ellipse cx="32" cy="27" rx="8" ry="9" fill="#FAECD8"/><path d="M26 31Q28 38 32 40 36 38 38 31" fill="#5A4020" fill-opacity=".5"/><circle cx="20" cy="44" r="1.5" fill="#D4594E" fill-opacity=".6"/><circle cx="44" cy="44" r="1.5" fill="#D4594E" fill-opacity=".6"/><circle cx="32" cy="18" r="14" fill="none" stroke="#C8A24E" stroke-width="1.2" stroke-opacity=".6"/></svg>`};
+return m[id]||''}
+
+// STATE
+let uN="",selParish=null,pI=new Set(),fI=new Set(),myP=[],cCat="";
+
+function go(s){['s-wl','s-pp','s-lg','s-app'].forEach(x=>document.getElementById(x).classList.add('hid'));document.getElementById('s-'+s).classList.remove('hid');if(s==='pp')renderParishes()}
+function login(){go('app');rFeed();uAcc()}
+function quickLogin(){uN='Philip';selParish='p1';go('app');rFeed();uAcc()}
+function logout(){uN='';selParish=null;pI.clear();fI.clear();myP=[];go('wl')}
+function tab(t){document.querySelectorAll('#s-app>.sc').forEach(e=>e.classList.add('hid'));document.getElementById('t-'+t).classList.remove('hid');document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('a',b.dataset.t===t));if(t==='account')uAcc();if(t==='create')iCr();if(t==='mass')initCal()}
+
+// PARISH
+function renderParishes(filter){const l=document.getElementById('p-list');l.innerHTML='';const q=(filter||'').toLowerCase();
+PARISHES.filter(p=>!q||p.name.toLowerCase().includes(q)||p.addr.toLowerCase().includes(q)).forEach(p=>{
+l.innerHTML+=`<div class="parish-card${selParish===p.id?' sel':''}" onclick="pickParish('${p.id}')"><h3>⛪ ${p.name}</h3><div class="addr">${p.addr}</div><div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`})}
+function filterParishes(){renderParishes(document.getElementById('p-search').value)}
+function pickParish(id){selParish=id;renderParishes(document.getElementById('p-search').value);document.getElementById('p-join').disabled=false}
+function joinParish(){const p=PARISHES.find(x=>x.id===selParish);uN=document.getElementById('p-name').value||'Anonymous';document.getElementById('lg-par').innerHTML=`<span style="display:inline-flex;align-items:center;gap:4px;background:var(--b50);border-radius:12px;padding:4px 10px"><span style="width:6px;height:6px;border-radius:50%;background:var(--grn)"></span>${p.name}</span>`;document.getElementById('lg-name').textContent='Welcome, '+uN;go('lg')}
+function skipParish(){selParish=null;uN=document.getElementById('p-name').value||'Anonymous';document.getElementById('lg-par').textContent='Global Community';document.getElementById('lg-name').textContent='Welcome, '+uN;go('lg')}
+
+// FEED
+function rFeed(){const f=document.getElementById('feed');f.innerHTML='';const pn=selParish?PARISHES.find(x=>x.id===selParish):null;
+document.getElementById('fh-par').textContent=pn?pn.name:'Global Community';
+document.getElementById('gv-par').textContent=pn?'Supporting '+pn.name:'Global Community';
+PS.forEach(p=>{const u=US[p.uid],[c1,c2]=AVC[u.c],cl=CC[p.ct]||'#8A8A9A',pr=pI.has(p.id),fv=fI.has(p.id),st=p.st?STS[p.st]:null;
+const sh=st?`<div class="po-s">${si(p.st,22)} Invoking ${st.s} — ${st.p}</div>`:'';
+f.innerHTML+=`<div class="po"><div class="po-h"><div class="av" style="background:linear-gradient(135deg,${c1},${c2})">${u.a}</div><div><div class="po-u">${u.n}</div><div class="po-t">${p.t} ago</div></div><div class="po-c" style="background:${cl}14;color:${cl}">${CL[p.ct]}</div></div><div class="po-b"><div class="po-hl">${p.hl}</div><div class="po-tx">${p.bd}</div>${sh}</div><div class="po-pc" id="pc${p.id}">${pr?p.pc+1:p.pc} people have prayed</div><div class="po-a"><button class="ab${pr?' pr':''}" id="pb${p.id}" onclick="doPr(${p.id})"><span class="ic">${pr?'🙏':'🤲'}</span><span class="ct">Pray</span></button><button class="ab"><span class="ic">💬</span><span class="ct">${p.cm}</span></button><button class="ab"><span class="ic">↗</span><span class="ct">Share</span></button><div class="sp"></div><button class="ab${fv?' fv':''}" onclick="doFv(${p.id})"><span class="ic">${fv?'★':'☆'}</span></button></div></div>`})}
+
+function doPr(id){if(pI.has(id))return;pI.add(id);
+const b=document.getElementById('pb'+id),ph=document.getElementById('phone'),br=b.getBoundingClientRect(),pr=ph.getBoundingClientRect();
+const w=document.createElement('div');w.className='fw';w.style.left=(br.left-pr.left+br.width/2-24)+'px';w.style.top=(br.top-pr.top+br.height/2-24)+'px';
+w.innerHTML='<div class="go"></div><svg width="48" height="48" viewBox="0 0 64 64" fill="none" style="position:relative;z-index:1"><g class="wl-a"><path d="M30 32C28 26 20 18 6 14 8 20 12 26 18 30 12 28 4 28 0 30 6 33 14 34 22 33 16 35 10 40 8 46 14 42 20 37 28 34z" fill="#C8A24E" fill-opacity=".9"/></g><g class="wr-a"><path d="M34 32C36 26 44 18 58 14 56 20 52 26 46 30 52 28 60 28 64 30 58 33 50 34 42 33 48 35 54 40 56 46 50 42 44 37 36 34z" fill="#C8A24E" fill-opacity=".9"/></g><text x="32" y="36" text-anchor="middle" font-size="18">🙏</text></svg>';
+ph.appendChild(w);setTimeout(()=>{if(w.parentNode)w.remove()},3000);
+b.className='ab pr';b.innerHTML='<span class="ic">🙏</span><span class="ct">Pray</span>';b.style.animation='pu .5s ease';
+const p=PS.find(x=>x.id===id);document.getElementById('pc'+id).textContent=(p.pc+1)+' people have prayed';uAcc()}
+function doFv(id){fI.has(id)?fI.delete(id):fI.add(id);rFeed();uAcc()}
+
+function prayForAll(e){e.stopPropagation();const btn=document.getElementById('pa-btn');if(btn.classList.contains('done'))return;
+// Flash
+const ph=document.getElementById('phone');const fl=document.createElement('div');fl.className='flash-overlay';ph.appendChild(fl);setTimeout(()=>{if(fl.parentNode)fl.remove()},1300);
+// Mark all prayed
+PS.forEach(p=>{if(!pI.has(p.id))pI.add(p.id)});
+// Update button
+btn.className='pa-btn done';btn.textContent='✓ Prayed for All';
+// Re-render feed
+rFeed();uAcc()}
+
+// CREATE
+function iCr(){const cs=document.getElementById('c-cats');cs.innerHTML='';Object.entries(CL).forEach(([k,v])=>{cs.innerHTML+=`<button style="height:30px;padding:0 11px;border-radius:15px;border:1.5px solid ${cCat===k?'#3D7EBF':'var(--bd)'};background:${cCat===k?'var(--b50)':'var(--card)'};color:${cCat===k?'var(--b6)':'var(--t2)'};font-size:11px;font-weight:500;font-family:var(--fb);cursor:pointer" onclick="pCat('${k}')">${v}</button>`});ckCr()}
+function pCat(c){cCat=c;iCr()}
+function ckCr(){document.getElementById('c-sub').disabled=!document.getElementById('c-hl').value.trim()||!cCat}
+function doPost(){myP.unshift({id:Date.now(),hl:document.getElementById('c-hl').value.trim(),pc:0,t:'Just now'});document.getElementById('c-hl').value='';document.getElementById('c-bd').value='';cCat='';iCr();uAcc();tab('pray');rFeed()}
+
+// GIVE - Payment Page
+let payAmt=25,payFreq='weekly',payFund='';
+
+function openPay(fund,icon){payFund=fund;payAmt=25;payFreq='weekly';
+document.getElementById('gv-main').classList.add('hid');
+document.getElementById('gv-thanks').classList.add('hid');
+document.getElementById('gv-pay').classList.remove('hid');
+document.getElementById('gv-pay-icon').textContent=icon;
+document.getElementById('gv-pay-title').textContent=fund;
+const pn=selParish?PARISHES.find(x=>x.id===selParish):null;
+document.getElementById('gv-pay-par').textContent=pn?pn.name:'Global Community';
+document.getElementById('gv-custom-wrap').classList.add('hid');
+updatePayBtn();
+document.getElementById('t-give').scrollTop=0}
+
+function closePay(){document.getElementById('gv-pay').classList.add('hid');document.getElementById('gv-thanks').classList.add('hid');document.getElementById('gv-main').classList.remove('hid');document.getElementById('t-give').scrollTop=0}
+
+function selPayAmt(el,amt){el.parentElement.querySelectorAll('.gv-amt').forEach(b=>{b.classList.remove('sel');b.style.borderColor='';b.style.background='';b.style.color=''});el.classList.add('sel');el.style.borderColor='var(--b6)';el.style.background='var(--b50)';el.style.color='var(--b6)';
+if(amt===0){document.getElementById('gv-custom-wrap').classList.remove('hid');payAmt=0}else{document.getElementById('gv-custom-wrap').classList.add('hid');payAmt=amt}
+updatePayBtn()}
+
+function selPayFreq(el,freq){el.parentElement.querySelectorAll('.gv-fb').forEach(b=>{b.classList.remove('sel');b.style.borderColor='';b.style.background='';b.style.color=''});el.classList.add('sel');el.style.borderColor='var(--grn)';el.style.background='#EBF5EF';el.style.color='var(--grn)';payFreq=freq;updatePayBtn()}
+
+function updatePayBtn(){let a=payAmt;if(a===0){const v=document.getElementById('gv-custom-amt').value.replace(/\D/g,'');a=parseInt(v)||0}
+const fl={['one-time']:'','weekly':' Weekly','biweekly':' Biweekly','monthly':' Monthly'};
+document.getElementById('gv-pay-btn').textContent=a>0?'Give $'+a+(fl[payFreq]||''):'Enter Amount'}
+
+function completePayment(){let a=payAmt;if(a===0){const v=document.getElementById('gv-custom-amt').value.replace(/\D/g,'');a=parseInt(v)||0}
+if(!a)return;
+const fl={['one-time']:'one-time','weekly':'weekly','biweekly':'biweekly','monthly':'monthly'};
+document.getElementById('gv-pay').classList.add('hid');
+document.getElementById('gv-ty-txt').textContent='Your $'+a+' '+fl[payFreq]+' gift to '+payFund+' has been processed. A receipt has been sent to your email.';
+document.getElementById('gv-thanks').classList.remove('hid');
+document.getElementById('t-give').scrollTop=0}
+
+// MASS INTENTION CALENDAR
+let calWeekStart=null,selSlot=null;
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+// Mass schedule: key=day of week (0=Sun), value=array of times
+// Weekdays(Mon-Fri)=8am, Sat=8am+4pm, Sun=7am,9am,11am,5pm
+const MASS_TIMES={0:['7:00 AM','9:00 AM','11:00 AM','5:00 PM'],1:['8:00 AM'],2:['8:00 AM'],3:['8:00 AM'],4:['8:00 AM'],5:['8:00 AM'],6:['8:00 AM','4:00 PM']};
+
+// Simulate some slots as taken (seeded by date)
+function isSlotTaken(dateStr,time){const h=0;let v=0;for(let i=0;i<dateStr.length;i++)v+=dateStr.charCodeAt(i);for(let i=0;i<time.length;i++)v+=time.charCodeAt(i);return v%3===0}
+
+function initCal(){const today=new Date();const dow=today.getDay();calWeekStart=new Date(today);calWeekStart.setDate(today.getDate()-dow);selSlot=null;renderCal()}
+
+function calNav(dir){calWeekStart.setDate(calWeekStart.getDate()+(dir*7));selSlot=null;renderCal()}
+
+function renderCal(){
+const wk=document.getElementById('cal-week');const sl=document.getElementById('cal-slots');
+const today=new Date();today.setHours(0,0,0,0);
+// Month label
+const mid=new Date(calWeekStart);mid.setDate(mid.getDate()+3);
+document.getElementById('cal-month').textContent=MONTHS[mid.getMonth()]+' '+mid.getFullYear();
+// Days
+wk.innerHTML='';let selDay=null;
+for(let i=0;i<7;i++){const d=new Date(calWeekStart);d.setDate(d.getDate()+i);
+const isPast=d<today;const isToday=d.getTime()===today.getTime();
+const dateStr=d.toISOString().slice(0,10);
+const sel=selSlot&&selSlot.date===dateStr;
+wk.innerHTML+=`<div class="cal-day"><div class="cd-name">${DAYS[d.getDay()]}</div><button class="cd-num${isToday?' today':''}${sel?' sel':''}${isPast?' taken':''}" ${isPast?'disabled':''} onclick="pickCalDay('${dateStr}',${d.getDay()})">${d.getDate()}</button></div>`;
+if(sel)selDay={dateStr,dow:d.getDay()}}
+// Show slots for selected day or first future day
+if(!selDay){for(let i=0;i<7;i++){const d=new Date(calWeekStart);d.setDate(d.getDate()+i);if(d>=today){selDay={dateStr:d.toISOString().slice(0,10),dow:d.getDay()};
+// highlight it
+const btns=wk.querySelectorAll('.cd-num');if(btns[i])btns[i].classList.add('sel');break}}}
+if(selDay)renderSlots(selDay.dateStr,selDay.dow);else sl.innerHTML='<div style="text-align:center;padding:16px;color:var(--t3);font-size:12px">No masses available this week. Try next week →</div>';
+ckMI()}
+
+function pickCalDay(dateStr,dow){selSlot={date:dateStr,time:null};renderCal()}
+
+function renderSlots(dateStr,dow){const sl=document.getElementById('cal-slots');
+const times=MASS_TIMES[dow]||[];
+const d=new Date(dateStr+'T12:00:00');
+const dayLabel=DAYS[dow]+', '+MONTHS[d.getMonth()]+' '+d.getDate();
+let html=`<div class="cs-label">Available Masses · ${dayLabel}</div><div class="slot-list">`;
+let hasOpen=false;
+times.forEach(t=>{const taken=isSlotTaken(dateStr,t);const isSel=selSlot&&selSlot.date===dateStr&&selSlot.time===t;
+if(taken){html+=`<div class="slot taken"><span class="dot-taken"></span>${t} — Taken</div>`}
+else{hasOpen=true;html+=`<button class="slot${isSel?' sel':''}" onclick="pickSlot('${dateStr}','${t}')"><span class="dot-open"></span>${t}</button>`}});
+if(!hasOpen)html+='<div style="font-size:12px;color:var(--t3);padding:4px 0">All masses taken for this day</div>';
+html+='</div><div class="slot-legend"><span><span class="dot-open" style="width:6px;height:6px;border-radius:50%;background:var(--grn)"></span> Available</span><span><span class="dot-taken" style="width:6px;height:6px;border-radius:50%;background:var(--t3)"></span> Taken</span></div>';
+sl.innerHTML=html}
+
+function pickSlot(dateStr,time){selSlot={date:dateStr,time:time};renderCal()}
+
+function ckMI(){const sub=document.getElementById('mi-submit');const has=selSlot&&selSlot.time&&document.getElementById('mi-for').value.trim();sub.disabled=!has}
+document.addEventListener('input',e=>{if(e.target.id==='mi-for')ckMI()});
+
+function submitMI(){if(!selSlot||!selSlot.time)return;
+const d=new Date(selSlot.date+'T12:00:00');const dayLabel=DAYS[d.getDay()]+', '+MONTHS[d.getMonth()]+' '+d.getDate()+' at '+selSlot.time;
+document.getElementById('mi-confirm-txt').textContent=dayLabel;
+// Hide request form, show offering page
+document.querySelector('#t-mass .mi-card').classList.add('hid');
+document.querySelector('#t-mass .mi-video').classList.add('hid');
+document.getElementById('mi-offering-page').classList.remove('hid');
+document.getElementById('mi-thankyou').classList.add('hid');
+// Scroll to top
+document.getElementById('t-mass').scrollTop=0}
+
+function selOff(el){el.parentElement.querySelectorAll('.gv-amt').forEach(b=>{b.classList.remove('sel');b.style.borderColor='';b.style.background='';b.style.color=''});el.classList.add('sel');el.style.borderColor='var(--b6)';el.style.background='var(--b50)';el.style.color='var(--b6)'}
+
+function fmtCard(el){let v=el.value.replace(/\D/g,'').slice(0,16);el.value=v.replace(/(.{4})/g,'$1 ').trim()}
+function fmtExp(el){let v=el.value.replace(/\D/g,'').slice(0,4);if(v.length>=3)v=v.slice(0,2)+' / '+v.slice(2);el.value=v}
+
+function payOffering(){
+document.getElementById('mi-offering-page').classList.add('hid');
+document.getElementById('mi-ty-txt').textContent='Your intention has been submitted and your $10 offering received. Your parish will confirm the Mass time.';
+document.getElementById('mi-thankyou').classList.remove('hid');
+document.getElementById('t-mass').scrollTop=0}
+
+function skipOffering(){
+document.getElementById('mi-offering-page').classList.add('hid');
+document.getElementById('mi-ty-txt').textContent='Your intention has been submitted. Your parish will confirm the Mass time. You can add an offering anytime from the Give tab.';
+document.getElementById('mi-thankyou').classList.remove('hid');
+document.getElementById('t-mass').scrollTop=0}
+
+function resetMI(){
+document.querySelector('#t-mass .mi-card').classList.remove('hid');
+document.querySelector('#t-mass .mi-video').classList.remove('hid');
+document.getElementById('mi-offering-page').classList.add('hid');
+document.getElementById('mi-thankyou').classList.add('hid');
+selSlot=null;document.getElementById('mi-for').value='';initCal();
+document.getElementById('t-mass').scrollTop=0}
+
+// ACCOUNT
+function uAcc(){const pn=selParish?PARISHES.find(x=>x.id===selParish):null;
+document.getElementById('aa-av').textContent=uN?uN.charAt(0).toUpperCase():'';document.getElementById('aa-nm').textContent=uN;
+document.getElementById('aa-pn').textContent=pn?pn.name:'Global Community';
+document.getElementById('ss-p').textContent=pI.size;document.getElementById('ss-o').textContent=myP.length;document.getElementById('ss-g').textContent='$0'}
+</script>
+</body>
+</html>
